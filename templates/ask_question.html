@@ -152,12 +152,21 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Subject (Optional)</label>
-              <select id="inquiry-course" name="course_id" class="w-full bg-sea-deep border border-sea-foam/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sea-cyan transition-colors">
-                <option value="">General Corporate / Consulting Inquiry</option>
-                {% for course in courses %}
-                <option value="{{ course.id }}">{{ course.title }}</option>
-                {% endfor %}
-              </select>
+              <input type="hidden" id="inquiry-course" name="course_id" value="" />
+              <button type="button"
+                      id="subject-modal-trigger"
+                      onclick="openSubjectPickerModal()"
+                      aria-haspopup="dialog"
+                      aria-controls="subject-picker-modal"
+                      class="w-full bg-sea-deep hover:bg-sea-surface/80 border border-sea-foam/20 hover:border-sea-cyan/60 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sea-cyan transition-all flex items-center justify-between gap-2 text-left cursor-pointer group">
+                <span class="flex items-center space-x-2.5 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-sea-cyan shrink-0 group-hover:scale-110 transition-transform"></span>
+                  <span id="selected-subject-label" class="truncate text-slate-100">General Corporate / Consulting Inquiry</span>
+                </span>
+                <svg class="w-4 h-4 text-sea-cyan shrink-0 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
             </div>
 
             <div>
@@ -356,10 +365,206 @@
   </div>
 
 </section>
+
+<!-- Subject / Program Track Picker Modal -->
+<div id="subject-picker-modal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="subject-picker-heading"
+     class="fixed inset-0 z-[110] bg-sea-abyss/85 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6 overflow-y-auto"
+     onclick="if (event.target === this) closeSubjectPickerModal()">
+  <div class="relative w-full max-w-xl ocean-card rounded-3xl border border-sea-cyan/40 p-5 sm:p-7 max-h-[85vh] flex flex-col shadow-2xl shadow-sea-cyan/15 overflow-hidden mx-auto">
+
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between pb-4 border-b border-sea-foam/15 shrink-0">
+      <div class="flex items-center space-x-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-sea-cyan animate-pulse"></span>
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-sea-cyan block">Inquiry Routing</span>
+          <h3 id="subject-picker-heading" class="text-base sm:text-lg font-bold text-white leading-tight">Select Inquiry Subject</h3>
+        </div>
+      </div>
+      <button type="button"
+              onclick="closeSubjectPickerModal()"
+              aria-label="Close Subject Picker"
+              class="w-8 h-8 rounded-xl bg-sea-deep hover:bg-sea-surface border border-sea-foam/20 text-slate-400 hover:text-white flex items-center justify-center text-lg leading-none transition-colors cursor-pointer">
+        &times;
+      </button>
+    </div>
+
+    <!-- Live Search Input -->
+    <div class="py-3.5 shrink-0">
+      <div class="relative">
+        <input type="text"
+               id="subject-picker-search"
+               oninput="filterSubjectOptions()"
+               placeholder="Search program track or subject..."
+               autocomplete="off"
+               class="w-full bg-sea-deep border border-sea-foam/20 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sea-cyan font-mono transition-colors" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Scrollable Subject Options -->
+    <div id="subject-picker-list" class="flex-1 overflow-y-auto space-y-2 pr-1 py-1">
+
+      <!-- Default General Option -->
+      <button type="button"
+              onclick="selectSubjectOption(this)"
+              data-course-id=""
+              data-course-title="General Corporate / Consulting Inquiry"
+              data-search-text="general corporate consulting inquiry advisory"
+              class="subject-option-item w-full text-left p-3.5 rounded-2xl border border-sea-cyan/60 bg-sea-surface/80 text-white shadow-md shadow-sea-cyan/10 transition-all flex items-center justify-between gap-3 cursor-pointer">
+        <div class="flex items-center space-x-3 min-w-0">
+          <span class="subject-dot w-2.5 h-2.5 rounded-full bg-sea-cyan animate-pulse shrink-0"></span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold text-white truncate">General Corporate / Consulting Inquiry</div>
+            <div class="text-[10.5px] font-mono text-sea-foam mt-0.5">General Directorate &amp; Advisory</div>
+          </div>
+        </div>
+        <span class="subject-check text-xs font-mono font-bold text-sea-cyan shrink-0">✓ Selected</span>
+      </button>
+
+      <!-- Dynamic Course Track Options -->
+      {% for course in courses %}
+      <button type="button"
+              onclick="selectSubjectOption(this)"
+              data-course-id="{{ course.id }}"
+              data-course-title="{{ course.title }}"
+              data-search-text="{{ course.title|lower }} {% if course.category %}{{ course.category.name|lower }}{% endif %}"
+              class="subject-option-item w-full text-left p-3.5 rounded-2xl border border-sea-foam/15 bg-sea-deep/60 hover:bg-sea-deep hover:border-sea-cyan/40 text-slate-200 transition-all flex items-center justify-between gap-3 cursor-pointer">
+        <div class="flex items-center space-x-3 min-w-0">
+          <span class="subject-dot w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0"></span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-semibold text-white truncate">{{ course.title }}</div>
+            {% if course.category %}
+            <div class="text-[10.5px] font-mono text-slate-400 mt-0.5">{{ course.category.name }}</div>
+            {% endif %}
+          </div>
+        </div>
+        <span class="subject-check text-xs font-mono font-bold text-slate-500 shrink-0">&rarr;</span>
+      </button>
+      {% endfor %}
+
+      <!-- Empty Search State -->
+      <div id="subject-picker-empty" class="hidden text-center py-8 text-xs font-mono text-slate-400">
+        No matching subjects or program tracks found.
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="pt-3 mt-3 border-t border-sea-foam/15 flex items-center justify-between text-[11px] font-mono text-slate-400 shrink-0">
+      <span id="subject-picker-count">{{ courses|length|add:"1" }} Available Options</span>
+      <span class="text-slate-500">Press Esc to close</span>
+    </div>
+
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
+  function openSubjectPickerModal() {
+    const modal = document.getElementById('subject-picker-modal');
+    const search = document.getElementById('subject-picker-search');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    if (search) {
+      search.value = '';
+      filterSubjectOptions();
+      setTimeout(() => search.focus(), 60);
+    }
+  }
+
+  function closeSubjectPickerModal() {
+    const modal = document.getElementById('subject-picker-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function selectSubjectOption(optionBtn) {
+    if (!optionBtn) return;
+    const courseId = optionBtn.dataset.courseId || '';
+    const courseTitle = optionBtn.dataset.courseTitle || 'General Corporate / Consulting Inquiry';
+
+    const hiddenInput = document.getElementById('inquiry-course');
+    const labelEl = document.getElementById('selected-subject-label');
+    if (hiddenInput) hiddenInput.value = courseId;
+    if (labelEl) labelEl.textContent = courseTitle;
+
+    // Update active styling across all option items safely
+    document.querySelectorAll('.subject-option-item').forEach(item => {
+      const dot = item.querySelector('.subject-dot');
+      const check = item.querySelector('.subject-check');
+      const isSelected = (item === optionBtn);
+
+      if (isSelected) {
+        item.className = 'subject-option-item w-full text-left p-3.5 rounded-2xl border border-sea-cyan/60 bg-sea-surface/80 text-white shadow-md shadow-sea-cyan/10 transition-all flex items-center justify-between gap-3 cursor-pointer';
+        if (dot) dot.className = 'subject-dot w-2.5 h-2.5 rounded-full bg-sea-cyan animate-pulse shrink-0';
+        if (check) {
+          check.textContent = '✓ Selected';
+          check.className = 'subject-check text-xs font-mono font-bold text-sea-cyan shrink-0';
+        }
+      } else {
+        item.className = 'subject-option-item w-full text-left p-3.5 rounded-2xl border border-sea-foam/15 bg-sea-deep/60 hover:bg-sea-deep hover:border-sea-cyan/40 text-slate-200 transition-all flex items-center justify-between gap-3 cursor-pointer';
+        if (dot) dot.className = 'subject-dot w-2.5 h-2.5 rounded-full bg-slate-600 shrink-0';
+        if (check) {
+          check.textContent = '→';
+          check.className = 'subject-check text-xs font-mono font-bold text-slate-500 shrink-0';
+        }
+      }
+    });
+
+    closeSubjectPickerModal();
+  }
+
+  function resetSubjectPicker() {
+    const defaultOption = document.querySelector('.subject-option-item[data-course-id=""]');
+    if (defaultOption) {
+      selectSubjectOption(defaultOption);
+    } else {
+      const hiddenInput = document.getElementById('inquiry-course');
+      const labelEl = document.getElementById('selected-subject-label');
+      if (hiddenInput) hiddenInput.value = '';
+      if (labelEl) labelEl.textContent = 'General Corporate / Consulting Inquiry';
+    }
+  }
+
+  function filterSubjectOptions() {
+    const query = (document.getElementById('subject-picker-search')?.value || '').toLowerCase().trim();
+    const items = document.querySelectorAll('.subject-option-item');
+    let visibleCount = 0;
+
+    items.forEach(item => {
+      const searchText = item.dataset.searchText || '';
+      const matches = !query || searchText.includes(query);
+      item.style.display = matches ? 'flex' : 'none';
+      if (matches) visibleCount++;
+    });
+
+    const emptyNotice = document.getElementById('subject-picker-empty');
+    if (emptyNotice) {
+      emptyNotice.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    const countEl = document.getElementById('subject-picker-count');
+    if (countEl) {
+      countEl.textContent = `${visibleCount} Available Option${visibleCount === 1 ? '' : 's'}`;
+    }
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeSubjectPickerModal();
+    }
+  });
+
   function copyTicketCode() {
     const codeEl = document.getElementById('generated-ticket-code');
     const btn = document.getElementById('copy-ticket-btn');
@@ -406,8 +611,9 @@
         container.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
-      // 2. Reset form fields for new submissions
+      // 2. Reset form fields and modal selector back to default
       form.reset();
+      resetSubjectPicker();
     } catch (err) {
       console.error('Inquiry submission error:', err);
       form.submit();
