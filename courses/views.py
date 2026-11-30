@@ -170,6 +170,14 @@ def about_view(request):
         value='',
         default_value='When Project Focus was founded in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.'
     )
+    SiteSnippet.objects.filter(key='about_profile_name').update(
+        value='',
+        default_value='Mike Awuah'
+    )
+    SiteSnippet.objects.filter(key='about_profile_role').update(
+        value='',
+        default_value='Founder'
+    )
     SiteSnippet.objects.filter(key='about_creed_author').delete()
 
     site_copy = {s.key: (s.value or s.default_value) for s in SiteSnippet.objects.all()}
@@ -1564,8 +1572,8 @@ def director_site_editor_view(request):
         {'page': 'about', 'key': 'about_hero_headline_2', 'label': 'About Page Headline (Second Line)', 'location_hint': 'Hero: Glowing second line', 'default_value': 'Built into a global powerhouse.', 'is_multiline': False},
         {'page': 'about', 'key': 'about_creed_quote', 'label': 'Executive Creed Quote', 'location_hint': 'Hero: Italicized quote', 'default_value': 'Here we think, live, and perform project management.', 'is_multiline': False},
         {'page': 'about', 'key': 'about_hero_narrative', 'label': 'Genesis Overview Narrative', 'location_hint': 'Hero: Main introductory paragraph', 'default_value': 'In 2001, Mike Kofi Kwatia Awuah established Project Focus to reject theoretical abstraction and instill battlefield-tested execution control into capital programs. Over twenty-five years of leadership have transformed the institute into an international powerhouse for engineering directors, state enterprises, and infrastructure PMOs worldwide.', 'is_multiline': True},
-        {'page': 'about', 'key': 'about_profile_name', 'label': 'Director Name', 'location_hint': 'Founder Profile: Card caption name', 'default_value': 'Mike Kofi Kwatia Awuah', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_profile_role', 'label': 'Director Title', 'location_hint': 'Founder Profile: Card caption subtitle', 'default_value': 'Founder & Executive Director', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_profile_name', 'label': 'Director Name', 'location_hint': 'Founder Profile: Card caption name', 'default_value': 'Mike Awuah', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_profile_role', 'label': 'Director Title', 'location_hint': 'Founder Profile: Card caption subtitle', 'default_value': 'Founder', 'is_multiline': False},
         {'page': 'about', 'key': 'about_profile_headline', 'label': 'Directorate Philosophy Heading', 'location_hint': 'Founder Profile: Section main title', 'default_value': 'Turning project delivery from a gamble into an exacting science.', 'is_multiline': False},
         {'page': 'about', 'key': 'about_profile_p1', 'label': 'Founder Bio: Paragraph 1', 'location_hint': 'Founder Profile: Story paragraph 1', 'default_value': 'When Project Focus was founded in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_profile_p2', 'label': 'Founder Bio: Paragraph 2', 'location_hint': 'Founder Profile: Story paragraph 2', 'default_value': 'Director Mike recognized that the industry was suffocating under academic models that failed the moment dirt met the ground. He established Project Focus on a singular premise: project management must be practiced as a live discipline of risk defense, schedule baseline control, and ruthless contractual governance.', 'is_multiline': True},
