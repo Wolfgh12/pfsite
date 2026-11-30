@@ -157,33 +157,20 @@ def about_view(request):
     Institutional legacy and founder profile view for Mike Kofi Kwatia Awuah.
     Supports preview mode draft staging for text and profile portrait.
     """
-    # Sync legacy About Us database snippets to the updated defaults
-    old_h1 = 'Founded in 2001 by Mike Kofi Kwatia Awuah.'
-    h1_snip = SiteSnippet.objects.filter(key='about_hero_headline_1').first()
-    if h1_snip:
-        changed = False
-        if h1_snip.default_value == old_h1:
-            h1_snip.default_value = 'Founded in 2001,'
-            changed = True
-        if h1_snip.value and h1_snip.value.strip() == old_h1:
-            h1_snip.value = ''
-            changed = True
-        if changed:
-            h1_snip.save()
-
-    old_p1 = 'When Mike Kofi Kwatia Awuah founded Project Focus in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.'
-    new_p1 = 'When Project Focus was founded in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.'
-    p1_snip = SiteSnippet.objects.filter(key='about_profile_p1').first()
-    if p1_snip:
-        changed = False
-        if p1_snip.default_value == old_p1:
-            p1_snip.default_value = new_p1
-            changed = True
-        if p1_snip.value and p1_snip.value.strip() == old_p1:
-            p1_snip.value = ''
-            changed = True
-        if changed:
-            p1_snip.save()
+    # Force-sync About Us database snippets regardless of prior background edits
+    SiteSnippet.objects.filter(key='about_hero_headline_1').update(
+        value='',
+        default_value='Founded in 2001,'
+    )
+    SiteSnippet.objects.filter(key='about_hero_headline_2').update(
+        value='',
+        default_value='Built into a global powerhouse.'
+    )
+    SiteSnippet.objects.filter(key='about_profile_p1').update(
+        value='',
+        default_value='When Project Focus was founded in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.'
+    )
+    SiteSnippet.objects.filter(key='about_creed_author').delete()
 
     site_copy = {s.key: (s.value or s.default_value) for s in SiteSnippet.objects.all()}
     is_preview_mode = bool(request.session.get('site_editor_preview'))
