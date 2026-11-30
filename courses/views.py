@@ -157,6 +157,34 @@ def about_view(request):
     Institutional legacy and founder profile view for Mike Kofi Kwatia Awuah.
     Supports preview mode draft staging for text and profile portrait.
     """
+    # Sync legacy About Us database snippets to the updated defaults
+    old_h1 = 'Founded in 2001 by Mike Kofi Kwatia Awuah.'
+    h1_snip = SiteSnippet.objects.filter(key='about_hero_headline_1').first()
+    if h1_snip:
+        changed = False
+        if h1_snip.default_value == old_h1:
+            h1_snip.default_value = 'Founded in 2001,'
+            changed = True
+        if h1_snip.value and h1_snip.value.strip() == old_h1:
+            h1_snip.value = ''
+            changed = True
+        if changed:
+            h1_snip.save()
+
+    old_p1 = 'When Mike Kofi Kwatia Awuah founded Project Focus in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.'
+    new_p1 = 'When Project Focus was founded in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.'
+    p1_snip = SiteSnippet.objects.filter(key='about_profile_p1').first()
+    if p1_snip:
+        changed = False
+        if p1_snip.default_value == old_p1:
+            p1_snip.default_value = new_p1
+            changed = True
+        if p1_snip.value and p1_snip.value.strip() == old_p1:
+            p1_snip.value = ''
+            changed = True
+        if changed:
+            p1_snip.save()
+
     site_copy = {s.key: (s.value or s.default_value) for s in SiteSnippet.objects.all()}
     is_preview_mode = bool(request.session.get('site_editor_preview'))
     if is_preview_mode and request.session.get('site_editor_draft'):
@@ -1545,15 +1573,14 @@ def director_site_editor_view(request):
 
         # 2. ABOUT US
         {'page': 'about', 'key': 'about_hero_badge', 'label': 'Top Genesis Badge', 'location_hint': 'Hero: Pill badge above main heading', 'default_value': 'Established in 2001 • Over Two Decades of Authority', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_hero_headline_1', 'label': 'About Page Headline (First Line)', 'location_hint': 'Hero: First line of large heading', 'default_value': 'Founded in 2001 by Mike Kofi Kwatia Awuah.', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_hero_headline_1', 'label': 'About Page Headline (First Line)', 'location_hint': 'Hero: First line of large heading', 'default_value': 'Founded in 2001,', 'is_multiline': False},
         {'page': 'about', 'key': 'about_hero_headline_2', 'label': 'About Page Headline (Second Line)', 'location_hint': 'Hero: Glowing second line', 'default_value': 'Built into a global powerhouse.', 'is_multiline': False},
         {'page': 'about', 'key': 'about_creed_quote', 'label': 'Executive Creed Quote', 'location_hint': 'Hero: Italicized quote', 'default_value': 'Here we think, live, and perform project management.', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_creed_author', 'label': 'Executive Creed Subtitle', 'location_hint': 'Hero: Text under italicized quote', 'default_value': 'Founder & Executive Director Mike Kofi Kwatia Awuah', 'is_multiline': False},
         {'page': 'about', 'key': 'about_hero_narrative', 'label': 'Genesis Overview Narrative', 'location_hint': 'Hero: Main introductory paragraph', 'default_value': 'In 2001, Mike Kofi Kwatia Awuah established Project Focus to reject theoretical abstraction and instill battlefield-tested execution control into capital programs. Over twenty-five years of leadership have transformed the institute into an international powerhouse for engineering directors, state enterprises, and infrastructure PMOs worldwide.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_profile_name', 'label': 'Director Name', 'location_hint': 'Founder Profile: Card caption name', 'default_value': 'Mike Kofi Kwatia Awuah', 'is_multiline': False},
         {'page': 'about', 'key': 'about_profile_role', 'label': 'Director Title', 'location_hint': 'Founder Profile: Card caption subtitle', 'default_value': 'Founder & Executive Director', 'is_multiline': False},
         {'page': 'about', 'key': 'about_profile_headline', 'label': 'Directorate Philosophy Heading', 'location_hint': 'Founder Profile: Section main title', 'default_value': 'Turning project delivery from a gamble into an exacting science.', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_profile_p1', 'label': 'Founder Bio: Paragraph 1', 'location_hint': 'Founder Profile: Story paragraph 1', 'default_value': 'When Mike Kofi Kwatia Awuah founded Project Focus in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_profile_p1', 'label': 'Founder Bio: Paragraph 1', 'location_hint': 'Founder Profile: Story paragraph 1', 'default_value': 'When Project Focus was founded in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_profile_p2', 'label': 'Founder Bio: Paragraph 2', 'location_hint': 'Founder Profile: Story paragraph 2', 'default_value': 'Director Mike recognized that the industry was suffocating under academic models that failed the moment dirt met the ground. He established Project Focus on a singular premise: project management must be practiced as a live discipline of risk defense, schedule baseline control, and ruthless contractual governance.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_profile_p3', 'label': 'Founder Bio: Paragraph 3', 'location_hint': 'Founder Profile: Story paragraph 3', 'default_value': 'Today, what started as an intensive elite workshop has expanded into an international powerhouse. Project Focus advises government ministries, multinationals, engineering joint ventures, and capital developers, maintaining the standard that Director Mike set twenty-five years ago.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_mandate_subtitle', 'label': 'Institutional Charter Subtitle', 'location_hint': 'Mandate Section: Introduction text', 'default_value': 'Twenty-five years of unrelenting discipline, distilled into our permanent direction and present execution standard.', 'is_multiline': True},
@@ -1607,10 +1634,18 @@ def director_site_editor_view(request):
         {'page': 'consulting', 'key': 'lock_consulting', 'label': 'Consulting Availability Lock', 'location_hint': 'Department Lock Status', 'default_value': '1', 'is_multiline': False},
     ]
 
+    SiteSnippet.objects.filter(key='about_creed_author').delete()
+
     for item in DEFAULT_SNIPPETS:
         snip, created = SiteSnippet.objects.get_or_create(key=item['key'], defaults=item)
         if not created and snip.default_value != item['default_value']:
-            if snip.value in ['Welcome to the home of', 'cutting-edge project management.', 'Systems Thinking in Action: Inside Project Focus']:
+            if snip.value in [
+                'Welcome to the home of',
+                'cutting-edge project management.',
+                'Systems Thinking in Action: Inside Project Focus',
+                'Founded in 2001 by Mike Kofi Kwatia Awuah.',
+                'When Mike Kofi Kwatia Awuah founded Project Focus in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.',
+            ]:
                 snip.value = ''
             snip.default_value = item['default_value']
             snip.label = item['label']
