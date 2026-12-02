@@ -2788,8 +2788,8 @@ def director_site_editor_view(request):
         if new_modules:
             CourseModule.objects.bulk_create(new_modules)
 
-    course_modules = selected_course.modules.all().order_by('order') if selected_course else []
-    course_cohorts = selected_course.cohorts.all().order_by('start_date') if selected_course else []
+    course_modules = selected_course.modules.all().order_by('order') if selected_course else CourseModule.objects.none()
+    course_cohorts = selected_course.cohorts.all().order_by('start_date') if selected_course else Cohort.objects.none()
     selected_module_id = request.GET.get('module_id') or (str(request.session.get('preview_module_id')) if active_tab == 'modules' else None)
     selected_module = None
     if selected_module_id and str(selected_module_id).isdigit():
@@ -2857,7 +2857,7 @@ def director_assessment_desk_view(request):
     if not selected_course and all_courses.exists():
         selected_course = all_courses.first()
 
-    course_modules = selected_course.modules.all().prefetch_related('mcq_questions').order_by('order') if selected_course else []
+    course_modules = selected_course.modules.all().prefetch_related('mcq_questions').order_by('order') if selected_course else CourseModule.objects.none()
     module_id = request.GET.get('module_id') or request.POST.get('module_id')
     selected_module = None
     if module_id and str(module_id).isdigit():
