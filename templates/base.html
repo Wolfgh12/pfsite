@@ -810,9 +810,26 @@
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById('pwa-install-btn');
 
+    // Detect Apple devices (iPhone, iPad, iPod, iPadOS desktop-mode Safari, and macOS)
+    function isAppleDevice() {
+      const ua = navigator.userAgent || '';
+      const platform = navigator.platform || '';
+      const uaDataPlatform = (navigator.userAgentData && navigator.userAgentData.platform) ? navigator.userAgentData.platform : '';
+
+      const isIOS = /iPad|iPhone|iPod/i.test(ua) && !window.MSStream;
+      const isIPadDesktopUA = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+      const isMac = /macOS/i.test(uaDataPlatform) || /Macintosh|Mac OS X|MacIntel|MacPPC|Mac68K/i.test(`${ua} ${platform}`);
+
+      return isIOS || isIPadDesktopUA || isMac;
+    }
+
     // Intercept native browser prompt
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
+      if (isAppleDevice()) {
+        deferredInstallPrompt = null;
+        return;
+      }
       deferredInstallPrompt = e;
       if (installBtn) {
         installBtn.classList.remove('opacity-60');
@@ -820,7 +837,17 @@
     });
 
     async function installPWA() {
-      // 1. Android, Chrome, Edge native trigger
+      // 1. Temporarily block Apple / iOS / macOS installs while configuration is underway
+      if (isAppleDevice()) {
+        showPwaToast(
+          'Apple / iOS Installs Underway',
+          'Apple and iOS app installs are currently underway. Please be patient while we finalize Apple device support.',
+          'warning'
+        );
+        return;
+      }
+
+      // 2. Android, Windows, Chrome, Edge native trigger
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         const { outcome } = await deferredInstallPrompt.userChoice;
@@ -831,8 +858,7 @@
         return;
       }
 
-      // 2. iOS Safari detection
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      // 3. Standalone detection
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
 
       if (isStandalone) {
@@ -840,15 +866,7 @@
         return;
       }
 
-      if (isIOS) {
-        showPwaToast(
-          'Install on iOS', 
-          'Tap the Share icon at the bottom of Safari, then scroll down and tap "Add to Home Screen".'
-        );
-        return;
-      }
-
-      // 3. Samsung Internet Detection & Tailored Guidance
+      // 4. Samsung Internet Detection & Tailored Guidance
       const isSamsung = /SamsungBrowser/i.test(navigator.userAgent);
       if (isSamsung) {
         showPwaToast(
@@ -858,7 +876,7 @@
         return;
       }
 
-      // 4. Desktop / Chrome / General fallback
+      // 5. Desktop / Chrome / General fallback
       showPwaToast(
         'Install Project Focus', 
         'Tap the install icon in your browser address bar or menu (three dots) to add Project Focus directly to your computer or phone.'
@@ -884,23 +902,46 @@
       });
     });
 
-    // Universal PWA Guidance Toast
-    function showPwaToast(title, message) {
+    // Universal PWA Guidance Toast (XSS-safe DOM construction)
+    function showPwaToast(title, message, variant = 'info') {
       const existing = document.getElementById('pwa-info-toast');
       if (existing) existing.remove();
 
+      const isWarning = variant === 'warning';
       const toast = document.createElement('div');
       toast.id = 'pwa-info-toast';
-      toast.className = 'fixed top-24 left-1/2 -translate-x-1/2 z-[110] ocean-card border border-sea-cyan/40 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 text-xs text-slate-100 max-w-sm w-[92%] transition-all duration-300';
-      toast.innerHTML = `
-        <div class="w-9 h-9 rounded-xl bg-sea-cyan/15 border border-sea-cyan/30 flex items-center justify-center shrink-0">
-          <span class="w-2.5 h-2.5 rounded-full bg-sea-cyan animate-pulse"></span>
-        </div>
-        <div class="text-left flex-1">
-          <span class="font-bold text-sea-cyan block text-[11px] uppercase tracking-wider font-mono">${title}</span>
-          <span class="text-slate-300 text-[11px] leading-snug block mt-0.5">${message}</span>
-        </div>
-      `;
+      toast.className = isWarning
+        ? 'fixed top-24 left-1/2 -translate-x-1/2 z-[110] ocean-card border border-amber-400/50 bg-amber-950/90 px-5 py-3.5 rounded-2xl shadow-2xl shadow-amber-500/20 flex items-center space-x-3 text-xs text-slate-100 max-w-sm w-[92%] transition-all duration-300'
+        : 'fixed top-24 left-1/2 -translate-x-1/2 z-[110] ocean-card border border-sea-cyan/40 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 text-xs text-slate-100 max-w-sm w-[92%] transition-all duration-300';
+
+      const iconWrap = document.createElement('div');
+      iconWrap.className = isWarning
+        ? 'w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center shrink-0'
+        : 'w-9 h-9 rounded-xl bg-sea-cyan/15 border border-sea-cyan/30 flex items-center justify-center shrink-0';
+
+      const pulseDot = document.createElement('span');
+      pulseDot.className = isWarning
+        ? 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse'
+        : 'w-2.5 h-2.5 rounded-full bg-sea-cyan animate-pulse';
+      iconWrap.appendChild(pulseDot);
+
+      const textWrap = document.createElement('div');
+      textWrap.className = 'text-left flex-1';
+
+      const titleEl = document.createElement('span');
+      titleEl.className = isWarning
+        ? 'font-bold text-amber-300 block text-[11px] uppercase tracking-wider font-mono'
+        : 'font-bold text-sea-cyan block text-[11px] uppercase tracking-wider font-mono';
+      titleEl.textContent = title;
+
+      const msgEl = document.createElement('span');
+      msgEl.className = 'text-slate-200 text-[11px] leading-snug block mt-0.5';
+      msgEl.textContent = message;
+
+      textWrap.appendChild(titleEl);
+      textWrap.appendChild(msgEl);
+      toast.appendChild(iconWrap);
+      toast.appendChild(textWrap);
       document.body.appendChild(toast);
 
       setTimeout(() => {
