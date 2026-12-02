@@ -1,39 +1,49 @@
 """
 Django settings for core project.
-Configured for Git Version Control and PythonAnywhere Production Deployment.
+Configured for Git Version Control and Coolify Production Deployment.
 """
 
 import os
 from pathlib import Path
+import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # --- CORE SECURITY CONFIGURATION ---
-# Falls back to development key only if DJANGO_SECRET_KEY is not set in environment
-SECRET_KEY = os.environ.get(
-    'DJANGO_SECRET_KEY',
-    'django-insecure--s1l1ty_c3*wrk)^!e0dr_-sm=s=e7+9$+e5x1dcw(tigoz+(9'
-)
-
 # Automated safety guard:
 # Evaluates to True on your local Windows PC (os.name == 'nt'),
-# but defaults strictly to False on Linux production (PythonAnywhere).
+# but defaults strictly to False on Linux production (Contabo / Coolify).
 IS_LOCAL_DEV = (os.name == 'nt')
 DEFAULT_DEBUG_FLAG = 'True' if IS_LOCAL_DEV else 'False'
 DEBUG = os.environ.get('DJANGO_DEBUG', DEFAULT_DEBUG_FLAG).lower() in ('true', '1', 't')
 
-# Host authorizations for localhost, IP addresses, and PythonAnywhere domains
-ALLOWED_HOSTS = os.environ.get(
-    'DJANGO_ALLOWED_HOSTS',
-    'localhost,127.0.0.1,.pythonanywhere.com'
-).split(',')
+# Never store a static production key in Git; require DJANGO_SECRET_KEY in production
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    if IS_LOCAL_DEV:
+        SECRET_KEY = 'local-dev-only-key-do-not-use-in-production'
+    else:
+        raise ValueError("CRITICAL: DJANGO_SECRET_KEY environment variable is missing in production.")
 
-# Trusted origins required for CSRF validation over HTTPS on PythonAnywhere
+# Host authorizations for production domain and Coolify internal healthchecks
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        'DJANGO_ALLOWED_HOSTS',
+        'projectfocus.com,www.projectfocus.com,localhost,127.0.0.1'
+    ).split(',')
+    if host.strip()
+]
+
+# Trusted origins required for CSRF validation over HTTPS behind Cloudflare & Coolify
 CSRF_TRUSTED_ORIGINS = [
-    'http://localhost:8000',
-    'http://127.0.0.1:8000',
-    'https://*.pythonanywhere.com',
+    origin.strip()
+    for origin in os.environ.get(
+        'DJANGO_CSRF_TRUSTED_ORIGINS',
+        'https://projectfocus.com,https://www.projectfocus.com,http://localhost:8000,http://127.0.0.1:8000'
+    ).split(',')
+    if origin.strip()
 ]
 
 
@@ -52,6 +62,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -84,11 +95,13 @@ WSGI_APPLICATION = 'core.wsgi.application'
 
 
 # --- DATABASE ---
+# Uses PostgreSQL via DATABASE_URL in Coolify production; falls back to SQLite locally
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
 
 
@@ -121,7 +134,6 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
-# Static destination folder for PythonAnywhere static files mapping
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = '/media/'
@@ -140,11 +152,12 @@ EMAIL_USE_TLS = False
 EMAIL_USE_SSL = True
 EMAIL_TIMEOUT = 15
 
-EMAIL_HOST_USER = 'nanayeezy@gmail.com'
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', 'lyqulmjfdansfqrz')
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', 'nanayeezy@gmail.com')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 
 DEFAULT_FROM_EMAIL = 'Project Focus Directorate <nanayeezy@gmail.com>'
 SERVER_EMAIL = 'nanayeezy@gmail.com'
+
 
 # --- SESSION & AUTHENTICATION SECURITY ---
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
@@ -155,8 +168,14 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 
 # --- PRODUCTION SECURITY HEADERS ---
 if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    USE_X_FORWARDED_HOST = True
     SECURE_BROWSER_XSS_FILTER = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = 'DENY'
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
