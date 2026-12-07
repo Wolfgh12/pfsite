@@ -154,33 +154,13 @@ def home_view(request):
 
 def about_view(request):
     """
-    Institutional legacy and founder profile view for Mike Kofi Kwatia Awuah.
+    Institutional overview, heritage, and founding leadership profile view.
     Supports preview mode draft staging for text and profile portrait.
     """
-    # Force-sync About Us database snippets regardless of prior background edits
-    SiteSnippet.objects.filter(key='about_hero_headline_1').update(
-        value='',
-        default_value='Founded in 2001,'
-    )
-    SiteSnippet.objects.filter(key='about_hero_headline_2').update(
-        value='',
-        default_value='Built into a global powerhouse.'
-    )
-    SiteSnippet.objects.filter(key='about_profile_p1').update(
-        value='',
-        default_value='When Project Focus was founded in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.'
-    )
-    SiteSnippet.objects.filter(key='about_profile_name').update(
-        value='',
-        default_value='Mike Awuah'
-    )
-    SiteSnippet.objects.filter(key='about_profile_role').update(
-        value='',
-        default_value='Founder'
-    )
-    SiteSnippet.objects.filter(key='about_creed_author').delete()
-
-    site_copy = {s.key: (s.value or s.default_value) for s in SiteSnippet.objects.all()}
+    site_copy = {
+        s.key: (s.value.strip() if (s.value and s.value.strip()) else s.default_value)
+        for s in SiteSnippet.objects.all()
+    }
     is_preview_mode = bool(request.session.get('site_editor_preview'))
     if is_preview_mode and request.session.get('site_editor_draft'):
         site_copy.update(request.session['site_editor_draft'])
@@ -1567,25 +1547,25 @@ def director_site_editor_view(request):
         {'page': 'home', 'key': 'home_video_standby_desc', 'label': 'Video Standby Screen Description', 'location_hint': 'Video Section: Inside cinema frame subtitle', 'default_value': 'This keynote masterclass is currently undergoing editorial enhancements and curriculum alignment. The updated stream will be released shortly.', 'is_multiline': True},
 
         # 2. ABOUT US
-        {'page': 'about', 'key': 'about_hero_badge', 'label': 'Top Genesis Badge', 'location_hint': 'Hero: Pill badge above main heading', 'default_value': 'Established in 2001 • Over Two Decades of Authority', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_hero_headline_1', 'label': 'About Page Headline (First Line)', 'location_hint': 'Hero: First line of large heading', 'default_value': 'Founded in 2001,', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_hero_headline_2', 'label': 'About Page Headline (Second Line)', 'location_hint': 'Hero: Glowing second line', 'default_value': 'Built into a global powerhouse.', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_creed_quote', 'label': 'Executive Creed Quote', 'location_hint': 'Hero: Italicized quote', 'default_value': 'Here we think, live, and perform project management.', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_hero_narrative', 'label': 'Genesis Overview Narrative', 'location_hint': 'Hero: Main introductory paragraph', 'default_value': 'In 2001, Mike Kofi Kwatia Awuah established Project Focus to reject theoretical abstraction and instill battlefield-tested execution control into capital programs. Over twenty-five years of leadership have transformed the institute into an international powerhouse for engineering directors, state enterprises, and infrastructure PMOs worldwide.', 'is_multiline': True},
-        {'page': 'about', 'key': 'about_profile_name', 'label': 'Director Name', 'location_hint': 'Founder Profile: Card caption name', 'default_value': 'Mike Awuah', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_profile_role', 'label': 'Director Title', 'location_hint': 'Founder Profile: Card caption subtitle', 'default_value': 'Founder', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_profile_headline', 'label': 'Directorate Philosophy Heading', 'location_hint': 'Founder Profile: Section main title', 'default_value': 'Turning project delivery from a gamble into an exacting science.', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_profile_p1', 'label': 'Founder Bio: Paragraph 1', 'location_hint': 'Founder Profile: Story paragraph 1', 'default_value': 'When Project Focus was founded in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.', 'is_multiline': True},
-        {'page': 'about', 'key': 'about_profile_p2', 'label': 'Founder Bio: Paragraph 2', 'location_hint': 'Founder Profile: Story paragraph 2', 'default_value': 'Director Mike recognized that the industry was suffocating under academic models that failed the moment dirt met the ground. He established Project Focus on a singular premise: project management must be practiced as a live discipline of risk defense, schedule baseline control, and ruthless contractual governance.', 'is_multiline': True},
-        {'page': 'about', 'key': 'about_profile_p3', 'label': 'Founder Bio: Paragraph 3', 'location_hint': 'Founder Profile: Story paragraph 3', 'default_value': 'Today, what started as an intensive elite workshop has expanded into an international powerhouse. Project Focus advises government ministries, multinationals, engineering joint ventures, and capital developers, maintaining the standard that Director Mike set twenty-five years ago.', 'is_multiline': True},
-        {'page': 'about', 'key': 'about_mandate_subtitle', 'label': 'Institutional Charter Subtitle', 'location_hint': 'Mandate Section: Introduction text', 'default_value': 'Twenty-five years of unrelenting discipline, distilled into our permanent direction and present execution standard.', 'is_multiline': True},
-        {'page': 'about', 'key': 'about_vision_title', 'label': 'Vision Card Heading', 'location_hint': 'Mandate Section: Card 1 title', 'default_value': 'Institutional Preeminence', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_vision_desc', 'label': 'Vision Card Description', 'location_hint': 'Mandate Section: Card 1 description', 'default_value': 'To stand as the foremost global authority in capital projects, engineering governance, and contract administration—eradicating systemic project failures through unyielding execution discipline and baseline integrity.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_hero_badge', 'label': 'Top Heritage Badge', 'location_hint': 'Hero: Pill badge above main heading', 'default_value': 'Established in 2001 • 25+ Years of Institutional Practice', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_hero_headline_1', 'label': 'About Page Headline (First Line)', 'location_hint': 'Hero: First line of large heading', 'default_value': 'Established in 2001,', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_hero_headline_2', 'label': 'About Page Headline (Second Line)', 'location_hint': 'Hero: Glowing second line', 'default_value': 'Built on Discipline. Proven in Delivery.', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_creed_quote', 'label': 'Institutional Creed Quote', 'location_hint': 'Hero: Italicized quote', 'default_value': 'Here we think, live, and perform project management.', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_hero_narrative', 'label': 'Institutional Overview Narrative', 'location_hint': 'Hero: Main introductory paragraph', 'default_value': 'Founded in 2001, Project Focus is an executive project management training, certification, and advisory institute dedicated to bridging management theory with disciplined capital delivery. For more than two decades, we have partnered with enterprise PMOs, public institutions, and engineering teams to strengthen project governance and execution outcomes.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_profile_name', 'label': 'Founder Name', 'location_hint': 'Founder Profile: Card caption name', 'default_value': 'Mike Awuah', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_profile_role', 'label': 'Founder Role & Title', 'location_hint': 'Founder Profile: Card caption subtitle', 'default_value': 'Founder & Principal Consultant', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_profile_headline', 'label': 'Practice Philosophy Heading', 'location_hint': 'Founder Profile: Section main title', 'default_value': 'Turning complex project delivery into a repeatable discipline.', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_profile_p1', 'label': 'Institutional Heritage: Paragraph 1', 'location_hint': 'Founder Profile: Story paragraph 1', 'default_value': 'When Project Focus was established in 2001, high-value infrastructure and enterprise programs across both public and private sectors routinely faced the same systemic challenges: escalating budgets, schedule slippage, and preventable contractual disputes.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_profile_p2', 'label': 'Institutional Heritage: Paragraph 2', 'location_hint': 'Founder Profile: Story paragraph 2', 'default_value': 'Under the founding leadership of Mike Awuah, the institute was built on a clear premise: conventional classroom theory falls short when teams confront live delivery pressure. Project Focus pioneered practical capacity building anchored in structured risk governance, baseline schedule control, and sound contract administration.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_profile_p3', 'label': 'Institutional Heritage: Paragraph 3', 'location_hint': 'Founder Profile: Story paragraph 3', 'default_value': 'Today, Project Focus operates as a trusted training and advisory partner to government ministries, multinational enterprises, engineering joint ventures, and capital developers—combining PMI-aligned standards with decades of field experience.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_mandate_subtitle', 'label': 'Institutional Charter Subtitle', 'location_hint': 'Mandate Section: Introduction text', 'default_value': 'More than two decades of execution discipline, distilled into our institutional mandate and delivery standard.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_vision_title', 'label': 'Vision Card Heading', 'location_hint': 'Mandate Section: Card 1 title', 'default_value': 'Global Execution Standard', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_vision_desc', 'label': 'Vision Card Description', 'location_hint': 'Mandate Section: Card 1 description', 'default_value': 'To be a leading international authority in capital project delivery, engineering governance, and contract administration—reducing project failure rates through disciplined methodology and baseline integrity.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_mission_title', 'label': 'Mission Card Heading', 'location_hint': 'Mandate Section: Card 2 title', 'default_value': 'Bridging Theory & Delivery', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_mission_desc', 'label': 'Mission Card Description', 'location_hint': 'Mandate Section: Card 2 description', 'default_value': 'To equip practitioners, ministries, and enterprise institutions with battlefield-tested PMO frameworks, FIDIC contract administration mastery, and quantitative cost controls that actively defend high-stakes investments.', 'is_multiline': True},
-        {'page': 'about', 'key': 'about_today_title', 'label': 'Today Card Heading', 'location_hint': 'Mandate Section: Card 3 title', 'default_value': 'The Global Powerhouse', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_today_desc', 'label': 'Today Card Description', 'location_hint': 'Mandate Section: Card 3 description', 'default_value': 'A premier international institution recognized for executive PMP® mastery, FIDIC dispute governance, and independent capital project diagnostics, operating under Director Mike Awuah\'s direct guidance.', 'is_multiline': True},
-        {'page': 'about', 'key': 'about_profile_image', 'label': 'Director Profile Photo Asset URL', 'location_hint': 'Founder Profile: Card portrait image', 'default_value': '/static/images/mike-awuah.jpg', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_mission_desc', 'label': 'Mission Card Description', 'location_hint': 'Mandate Section: Card 2 description', 'default_value': 'To equip project practitioners, public institutions, and corporate organizations with practical PMO frameworks, FIDIC contract competence, and quantitative cost controls that protect high-value investments.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_today_title', 'label': 'Today Card Heading', 'location_hint': 'Mandate Section: Card 3 title', 'default_value': 'Project Focus Today', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_today_desc', 'label': 'Today Card Description', 'location_hint': 'Mandate Section: Card 3 description', 'default_value': 'An established institute recognized for executive PMP® certification preparation, corporate capability programs, and independent capital project diagnostics across public and private sectors.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_profile_image', 'label': 'Founder Profile Photo Asset URL', 'location_hint': 'Founder Profile: Card portrait image', 'default_value': '/static/images/mike-awuah.jpg', 'is_multiline': False},
 
         # 3. CORPORATE TRAINING (allprograms.html)
         {'page': 'corporate', 'key': 'corp_header_badge', 'label': 'Catalog Status Badge', 'location_hint': 'Header: Top pill tag', 'default_value': 'Corporate Practice Directory', 'is_multiline': False},

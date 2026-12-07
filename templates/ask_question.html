@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Ask a Question & Ticket Lookup | Project Focus{% endblock %}
+{% block title %}Ask a Question &amp; Ticket Lookup | Project Focus{% endblock %}
 
 {% block content %}
 <!-- Page Hero Banner -->
@@ -28,7 +28,7 @@
       </h1>
       
       <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-        Submit inquiries directly to Director awuah regarding professional certifications, corporate programs, or advisory consulting. No registration required. Save your tracking code to read your verified answer and continue your thread at any time.
+        Submit inquiries directly to the Project Focus Advisory Desk regarding professional certifications, corporate programs, or consulting engagements. No registration required. Save your tracking code to read your verified response and continue your thread at any time.
       </p>
     </div>
 
@@ -45,11 +45,11 @@
         <div class="space-y-2">
           <div class="inline-flex items-center space-x-2 text-xs font-mono text-emerald-400 uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Ticket Generated &amp; Prepared for Mike Awuah</span>
+            <span>Ticket Generated &amp; Queued for Advisory Review</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-bold text-white">Inquiry Registered with the Directorate</h2>
           <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Please <strong class="text-amber-300 font-mono">save this ticket number</strong> and check back regularly on this page as Director Mike Awuah might have responded to your inquiry.
+            Please <strong class="text-amber-300 font-mono">save this ticket number</strong> and check back on this page to view the Directorate's official response to your inquiry.
           </p>
         </div>
 
@@ -72,17 +72,17 @@
             💬
           </div>
           <div class="text-xs">
-            <span class="font-mono font-bold text-emerald-400 uppercase tracking-wider block">Reach Mike Directly</span>
+            <span class="font-mono font-bold text-emerald-400 uppercase tracking-wider block">Direct Advisory Line</span>
             <p class="text-slate-300 mt-1">
-              Alternatively, reach Director Mike via WhatsApp or call:
+              Alternatively, reach the Project Focus Advisory Desk via WhatsApp or telephone:
             </p>
             <div class="mt-2 flex items-center space-x-3 font-mono font-bold text-[11px]">
               <a href="https://wa.me/233268229696" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">
-                WhatsApp: @mikeawuah
+                WhatsApp: Advisory Desk
               </a>
               <span class="text-slate-500">•</span>
               <a href="tel:+233268229696" class="text-sea-foam hover:underline">
-                +233268229696
+                +233 26 822 9696
               </a>
             </div>
           </div>
@@ -95,7 +95,7 @@
           <div class="text-xs flex-1">
             <span class="font-mono font-bold text-sea-cyan uppercase tracking-wider block">Want Instant Responses?</span>
             <p class="text-slate-300 mt-1">
-              Sign up for a candidate account to unlock real-time live chat directly with Director Mike.
+              Sign up for a candidate account to unlock real-time live chat with the Project Focus Advisory Desk.
             </p>
             <a href="{% url 'courses:signup' %}" class="inline-block mt-2.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-sea-azure to-sea-cyan text-sea-abyss font-mono font-black text-[11px] shadow-md hover:brightness-110 transition-all">
               Sign Up for Live Chat &rarr;
@@ -116,10 +116,13 @@
         <div class="flex items-center justify-between pb-6 border-b border-sea-foam/15 mb-6">
           <div>
             <span class="text-xs font-mono uppercase text-sea-cyan font-bold tracking-wider">Panel 01</span>
-            <h2 class="text-xl font-bold text-white mt-1">Post an Inquiry to Mike</h2>
+            <h2 class="text-xl font-bold text-white mt-1">Submit an Institutional Inquiry</h2>
           </div>
           <span class="w-2.5 h-2.5 rounded-full bg-sea-cyan animate-pulse"></span>
         </div>
+
+        <!-- Inline Validation / Network Error Box -->
+        <div id="inquiry-error-box" class="hidden mb-5 p-4 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold"></div>
 
         <form id="ask-question-form" onsubmit="handleInquirySubmission(event)" method="POST" action="{% url 'courses:ask_question' %}" class="space-y-5">
           {% csrf_token %}
@@ -127,7 +130,7 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Full Name</label>
+              <label for="inquiry-name" class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Full Name</label>
               <input type="text" 
                      id="inquiry-name"
                      name="full_name" 
@@ -138,7 +141,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Email Address</label>
+              <label for="inquiry-email" class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Email Address</label>
               <input type="email" 
                      id="inquiry-email"
                      name="email" 
@@ -151,7 +154,7 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Subject (Optional)</label>
+              <label for="subject-modal-trigger" class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Subject (Optional)</label>
               <input type="hidden" id="inquiry-course" name="course_id" value="" />
               <button type="button"
                       id="subject-modal-trigger"
@@ -170,17 +173,18 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Topic</label>
+              <label for="inquiry-subject" class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Topic</label>
               <input type="text" 
                      id="inquiry-subject"
                      name="subject" 
+                     value="{{ request.GET.subject|default:'' }}"
                      placeholder="e.g. PMP Eligibility, Group Rates, On-site Audit"
                      class="w-full bg-sea-deep border border-sea-foam/20 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sea-cyan transition-colors" />
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Question</label>
+            <label for="inquiry-question" class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Question</label>
             <textarea id="inquiry-question"
                       name="question" 
                       rows="5" 
@@ -192,12 +196,12 @@
           <button type="submit" 
                   id="inquiry-submit-btn"
                   class="w-full py-4 rounded-xl bg-gradient-to-r from-sea-azure via-sea-cyan to-sea-teal text-sea-abyss font-black text-xs uppercase tracking-wider shadow-lg shadow-sea-cyan/25 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer">
-            Transmit Inquiry Directly to Mike &rarr;
+            Submit Inquiry to Advisory Desk &rarr;
           </button>
         </form>
 
         <div class="pt-6 mt-6 border-t border-sea-foam/15 text-[11px] text-slate-400 leading-relaxed font-mono">
-          Inquiries are received directly by Mike Awuah and verified training coordinators, and consultants. Response times average under 24 - 48 hours.
+          Inquiries are reviewed directly by the Project Focus Directorate, training coordinators, and principal consultants. Response times average within 24 to 48 hours.
         </div>
 
       </div>
@@ -211,20 +215,21 @@
         <div class="pb-5 border-b border-sea-foam/15 mb-5">
           <span class="text-xs font-mono uppercase text-sea-cyan font-bold tracking-wider">Panel 02</span>
           <h2 class="text-xl font-bold text-white mt-1">Check Ticket Status</h2>
-          <p class="text-xs text-slate-400 mt-1">Enter your ticketing code to read responses and reply to Mike.</p>
+          <p class="text-xs text-slate-400 mt-1">Enter your tracking reference code to read responses and continue your conversation with our Advisory Desk.</p>
         </div>
 
         <form method="GET" action="{% url 'courses:ask_question' %}" class="space-y-4">
           <div>
-            <label class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Reference Code</label>
+            <label for="ticket-lookup-input" class="block text-xs font-bold tracking-wide text-slate-300 mb-1.5">Reference Code</label>
             <div class="relative">
               <input type="text" 
+                     id="ticket-lookup-input"
                      name="ticket_number" 
                      required 
                      placeholder="e.g. PF-ASK-7294A1" 
                      value="{{ request.GET.ticket_number|default:'' }}"
-                     class="w-full bg-sea-deep border border-sea-foam/20 rounded-xl pl-4 pr-12 py-3 text-sm font-mono text-white placeholder-slate-500 uppercase focus:outline-none focus:border-sea-cyan transition-colors" />
-              <button type="submit" class="absolute right-2 top-2 px-3 py-1.5 bg-sea-surface border border-sea-cyan/30 rounded-lg text-sea-cyan text-xs font-mono hover:text-white transition-all">
+                     class="w-full bg-sea-deep border border-sea-foam/20 rounded-xl pl-4 pr-20 py-3 text-sm font-mono text-white placeholder-slate-500 uppercase focus:outline-none focus:border-sea-cyan transition-colors" />
+              <button type="submit" class="absolute right-2 top-2 px-3 py-1.5 bg-sea-surface border border-sea-cyan/30 rounded-lg text-sea-cyan text-xs font-mono hover:text-white transition-all cursor-pointer">
                 Search
               </button>
             </div>
@@ -241,7 +246,7 @@
 
       <!-- Thread Details & Conversation History Viewer -->
       {% if lookup_ticket %}
-      <div class="ocean-card rounded-3xl p-6 sm:p-8 border {% if lookup_ticket.answer %}border-emerald-500/40{% else %}border-sea-cyan/40{% endif %} shadow-2xl space-y-6 animate-fade-in">
+      <div class="ocean-card rounded-3xl p-6 sm:p-8 border {% if lookup_ticket.answer %}border-emerald-500/40{% else %}border-sea-cyan/40{% endif %} shadow-2xl space-y-6">
         
         <!-- Ticket Meta Header -->
         <div class="flex items-center justify-between pb-4 border-b border-sea-foam/15">
@@ -279,12 +284,12 @@
 
           {% for msg in lookup_ticket.messages.all %}
             {% if msg.sender_type == 'DIRECTOR' %}
-            <!-- Director Response Bubble -->
+            <!-- Directorate Response Bubble -->
             <div class="p-4 rounded-2xl bg-gradient-to-br from-sea-deep via-sea-midnight to-sea-deep border border-emerald-500/40 shadow-lg space-y-2">
               <div class="flex items-center justify-between border-b border-emerald-500/20 pb-2">
                 <div class="flex items-center space-x-2">
                   <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span class="text-xs font-mono uppercase font-bold text-emerald-400 tracking-wider">Director awuah</span>
+                  <span class="text-xs font-mono uppercase font-bold text-emerald-400 tracking-wider">Project Focus Directorate</span>
                 </div>
                 <span class="text-[10px] font-mono text-slate-400">{{ msg.created_at|date:"d M Y, H:i" }}</span>
               </div>
@@ -319,7 +324,7 @@
             {% if lookup_ticket.answer %}
             <div class="p-4 rounded-2xl bg-gradient-to-br from-sea-deep via-sea-midnight to-sea-deep border border-emerald-500/40 shadow-lg space-y-2">
               <div class="flex items-center justify-between border-b border-emerald-500/20 pb-2">
-                <span class="text-xs font-mono uppercase font-bold text-emerald-400 tracking-wider">Director awuah</span>
+                <span class="text-xs font-mono uppercase font-bold text-emerald-400 tracking-wider">Project Focus Directorate</span>
                 <span class="text-[10px] font-mono text-slate-400">{{ lookup_ticket.answered_at|date:"d M Y, H:i" }}</span>
               </div>
               <div class="text-xs sm:text-sm text-slate-100 leading-relaxed">
@@ -336,11 +341,12 @@
           <input type="hidden" name="action" value="reply" />
           <input type="hidden" name="ticket_number" value="{{ lookup_ticket.ticket_number }}" />
 
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 font-mono">
-            Reply to Director Mike:
+          <label for="ticket-reply-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 font-mono">
+            Reply to the Advisory Desk:
           </label>
           
-          <textarea name="reply_message" 
+          <textarea id="ticket-reply-input"
+                    name="reply_message" 
                     rows="3" 
                     required 
                     placeholder="Type your follow-up inquiry or response here..." 
@@ -348,10 +354,10 @@
 
           <div class="flex items-center justify-between pt-1">
             <span class="text-[10.5px] font-mono text-slate-400">
-              Transmits directly to Director Mike's inbox.
+              Transmits directly to the Project Focus Directorate.
             </span>
             <button type="submit" 
-                    class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sea-azure via-sea-cyan to-sea-teal text-sea-abyss font-bold text-xs uppercase tracking-wider shadow-md shadow-sea-cyan/20 hover:brightness-110 active:scale-95 transition-all">
+                    class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sea-azure via-sea-cyan to-sea-teal text-sea-abyss font-bold text-xs uppercase tracking-wider shadow-md shadow-sea-cyan/20 hover:brightness-110 active:scale-95 transition-all cursor-pointer">
               Send Follow-Up &rarr;
             </button>
           </div>
@@ -569,21 +575,35 @@
     const codeEl = document.getElementById('generated-ticket-code');
     const btn = document.getElementById('copy-ticket-btn');
     if (!codeEl) return;
-    navigator.clipboard.writeText(codeEl.textContent.trim()).then(() => {
-      if (btn) btn.textContent = 'Copied to Clipboard!';
-      setTimeout(() => { if (btn) btn.textContent = 'Copy Reference Code'; }, 3000);
-    });
+    const code = codeEl.textContent.trim();
+    if (!code) return;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => {
+        if (btn) btn.textContent = 'Copied to Clipboard!';
+        setTimeout(() => { if (btn) btn.textContent = 'Copy Reference Code'; }, 3000);
+      }).catch(() => {
+        if (btn) btn.textContent = 'Copy Failed — Select Manually';
+        setTimeout(() => { if (btn) btn.textContent = 'Copy Reference Code'; }, 3000);
+      });
+    }
   }
 
   async function handleInquirySubmission(e) {
     e.preventDefault();
     const form = document.getElementById('ask-question-form');
     const submitBtn = document.getElementById('inquiry-submit-btn');
+    const errorBox = document.getElementById('inquiry-error-box');
     const fullName = document.getElementById('inquiry-name').value.trim();
     const email = document.getElementById('inquiry-email').value.trim();
     const questionText = document.getElementById('inquiry-question').value.trim();
 
     if (!fullName || !email || !questionText) return;
+
+    if (errorBox) {
+      errorBox.classList.add('hidden');
+      errorBox.textContent = '';
+    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Registering Ticket & Transmitting...';
@@ -600,12 +620,19 @@
       });
 
       const data = await response.json();
-      const ticketCode = data.ticket_number || 'PF-INQUIRY';
 
-      // 1. Reveal On-Screen Confirmation Card with Ticket Code
+      if (!response.ok || data.status !== 'success' || !data.ticket_number) {
+        if (errorBox) {
+          errorBox.textContent = data.message || 'Unable to register your inquiry. Please verify all fields and try again.';
+          errorBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      // 1. Reveal On-Screen Confirmation Card with Verified Ticket Code
       const container = document.getElementById('dynamic-ticket-container');
       const codeDisplay = document.getElementById('generated-ticket-code');
-      if (codeDisplay) codeDisplay.textContent = ticketCode;
+      if (codeDisplay) codeDisplay.textContent = data.ticket_number;
       if (container) {
         container.classList.remove('hidden');
         container.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -619,7 +646,7 @@
       form.submit();
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Transmit Inquiry Directly to Mike →';
+      submitBtn.textContent = 'Submit Inquiry to Advisory Desk →';
     }
   }
 </script>
