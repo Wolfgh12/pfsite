@@ -1548,15 +1548,16 @@ def director_site_editor_view(request):
 
         # 2. ABOUT US
         {'page': 'about', 'key': 'about_hero_badge', 'label': 'Top Heritage Badge', 'location_hint': 'Hero: Pill badge above main heading', 'default_value': 'Established in 2001 • 25+ Years of Institutional Practice', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_hero_headline_1', 'label': 'About Page Headline (First Line)', 'location_hint': 'Hero: First line of large heading', 'default_value': 'Established in 2001,', 'is_multiline': False},
-        {'page': 'about', 'key': 'about_hero_headline_2', 'label': 'About Page Headline (Second Line)', 'location_hint': 'Hero: Glowing second line', 'default_value': 'Built on Discipline. Proven in Delivery.', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_hero_headline_1', 'label': 'About Page Headline (First Line)', 'location_hint': 'Hero: First line of large heading', 'default_value': 'Established in 2001.', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_hero_headline_2', 'label': 'About Page Headline (Second Line)', 'location_hint': 'Hero: Glowing second line', 'default_value': 'Built on Discipline.', 'is_multiline': False},
+        {'page': 'about', 'key': 'about_hero_headline_3', 'label': 'About Page Headline (Third Line)', 'location_hint': 'Hero: Glowing third line (own line)', 'default_value': 'Proven in Delivery.', 'is_multiline': False},
         {'page': 'about', 'key': 'about_creed_quote', 'label': 'Institutional Creed Quote', 'location_hint': 'Hero: Italicized quote', 'default_value': 'Here we think, live, and perform project management.', 'is_multiline': False},
         {'page': 'about', 'key': 'about_hero_narrative', 'label': 'Institutional Overview Narrative', 'location_hint': 'Hero: Main introductory paragraph', 'default_value': 'Founded in 2001, Project Focus is an executive project management training, certification, and advisory institute dedicated to bridging management theory with disciplined capital delivery. For more than two decades, we have partnered with enterprise PMOs, public institutions, and engineering teams to strengthen project governance and execution outcomes.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_profile_name', 'label': 'Founder Name', 'location_hint': 'Founder Profile: Card caption name', 'default_value': 'Mike Awuah', 'is_multiline': False},
         {'page': 'about', 'key': 'about_profile_role', 'label': 'Founder Role & Title', 'location_hint': 'Founder Profile: Card caption subtitle', 'default_value': 'Founder & Principal Consultant', 'is_multiline': False},
         {'page': 'about', 'key': 'about_profile_headline', 'label': 'Practice Philosophy Heading', 'location_hint': 'Founder Profile: Section main title', 'default_value': 'Turning complex project delivery into a repeatable discipline.', 'is_multiline': False},
         {'page': 'about', 'key': 'about_profile_p1', 'label': 'Institutional Heritage: Paragraph 1', 'location_hint': 'Founder Profile: Story paragraph 1', 'default_value': 'When Project Focus was established in 2001, high-value infrastructure and enterprise programs across both public and private sectors routinely faced the same systemic challenges: escalating budgets, schedule slippage, and preventable contractual disputes.', 'is_multiline': True},
-        {'page': 'about', 'key': 'about_profile_p2', 'label': 'Institutional Heritage: Paragraph 2', 'location_hint': 'Founder Profile: Story paragraph 2', 'default_value': 'Under the founding leadership of Mike Awuah, the institute was built on a clear premise: conventional classroom theory falls short when teams confront live delivery pressure. Project Focus pioneered practical capacity building anchored in structured risk governance, baseline schedule control, and sound contract administration.', 'is_multiline': True},
+        {'page': 'about', 'key': 'about_profile_p2', 'label': 'Institutional Heritage: Paragraph 2', 'location_hint': 'Founder Profile: Story paragraph 2', 'default_value': 'Conventional classroom theory often falls short when teams confront live delivery pressure. Project Focus was built on a clear institutional premise: project management must be practiced as a structured discipline of risk governance, baseline schedule control, and sound contract administration.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_profile_p3', 'label': 'Institutional Heritage: Paragraph 3', 'location_hint': 'Founder Profile: Story paragraph 3', 'default_value': 'Today, Project Focus operates as a trusted training and advisory partner to government ministries, multinational enterprises, engineering joint ventures, and capital developers—combining PMI-aligned standards with decades of field experience.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_mandate_subtitle', 'label': 'Institutional Charter Subtitle', 'location_hint': 'Mandate Section: Introduction text', 'default_value': 'More than two decades of execution discipline, distilled into our institutional mandate and delivery standard.', 'is_multiline': True},
         {'page': 'about', 'key': 'about_vision_title', 'label': 'Vision Card Heading', 'location_hint': 'Mandate Section: Card 1 title', 'default_value': 'Global Execution Standard', 'is_multiline': False},
@@ -1618,8 +1619,17 @@ def director_site_editor_view(request):
                 'Welcome to the home of',
                 'cutting-edge project management.',
                 'Systems Thinking in Action: Inside Project Focus',
+                'Founded in 2001,',
+                'Established in 2001,',
                 'Founded in 2001 by Mike Kofi Kwatia Awuah.',
+                'Built into a global powerhouse.',
+                'Built on Discipline. Proven in Delivery.',
+                'Turning project delivery from a gamble into an exacting science.',
                 'When Mike Kofi Kwatia Awuah founded Project Focus in 2001, high-value infrastructure projects across public and private sectors routinely fell victim to the same systemic failures: ballooning budgets, missed deadlines, and unmanaged contractual disputes.',
+                'Director Mike recognized that the industry was suffocating under academic models that failed the moment dirt met the ground. He established Project Focus on a singular premise: project management must be practiced as a live discipline of risk defense, schedule baseline control, and ruthless contractual governance.',
+                'Under the founding leadership of Mike Awuah, the institute was built on a clear premise: conventional classroom theory falls short when teams confront live delivery pressure. Project Focus pioneered practical capacity building anchored in structured risk governance, baseline schedule control, and sound contract administration.',
+                'Today, what started as an intensive elite workshop has expanded into an international powerhouse. Project Focus advises government ministries, multinationals, engineering joint ventures, and capital developers, maintaining the standard that Director Mike set twenty-five years ago.',
+                "A premier international institution recognized for executive PMP® mastery, FIDIC dispute governance, and independent capital project diagnostics, operating under Director Mike Awuah's direct guidance.",
             ]:
                 snip.value = ''
             snip.default_value = item['default_value']

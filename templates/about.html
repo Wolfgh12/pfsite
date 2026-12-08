@@ -4,49 +4,88 @@
 {% block title %}About Us | Project Focus — Institute of Capital Projects &amp; Governance{% endblock %}
 
 {% block content %}
-<!-- Institutional Overview Hero -->
-<section class="relative pt-20 pb-10 lg:pt-28 lg:pb-12 overflow-hidden border-b border-sea-foam/10">
-  <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] pointer-events-none blur-[140px] opacity-25 bg-gradient-to-tr from-sea-electric via-sea-azure to-sea-teal"></div>
+<!-- Institutional Overview Hero (Wide Editorial Desktop Canvas, Mobile-First Reading Order) -->
+<section class="relative pt-16 pb-12 sm:pt-20 sm:pb-14 lg:pt-24 lg:pb-16 overflow-hidden border-b border-sea-foam/10">
+  <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[1280px] h-[560px] pointer-events-none blur-[150px] opacity-25 bg-gradient-to-tr from-sea-electric via-sea-azure to-sea-teal"></div>
   <div class="absolute top-1/3 right-10 w-96 h-96 pointer-events-none blur-[130px] opacity-15 bg-sea-cyan"></div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="max-w-4xl">
-      
-      <!-- Institutional Heritage Badge -->
-      <div id="snippet-about_hero_badge" class="scroll-mt-28 inline-block mb-6">
-        <div class="inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-sea-midnight/90 border border-sea-cyan/30 shadow-lg shadow-sea-cyan/10 backdrop-blur-xl">
-          <span class="flex h-2 w-2 relative">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+  <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 relative z-10">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-y-6 sm:gap-y-7 lg:gap-x-10 lg:gap-y-8">
+
+      <!-- 1. Badge & 3-Line Headline (Mobile: 1st | Desktop: Top-Left 7 cols) -->
+      <div class="order-1 lg:order-1 lg:col-span-7 lg:self-end">
+        <!-- Institutional Heritage Badge -->
+        <div id="snippet-about_hero_badge" class="scroll-mt-28 inline-block mb-6">
+          <div class="inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-sea-midnight/90 border border-sea-cyan/30 shadow-lg shadow-sea-cyan/10 backdrop-blur-xl">
+            <span class="flex h-2 w-2 relative shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-sea-foam">
+              {{ site_copy.about_hero_badge|default:"Established in 2001 • 25+ Years of Institutional Practice" }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Main Heading (3 Distinct Stacked Lines) -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold text-white tracking-[-0.03em] leading-[1.1] font-sans">
+          <span id="snippet-about_hero_headline_1" class="scroll-mt-28 block w-fit">
+            {{ site_copy.about_hero_headline_1|default:"Established in 2001." }}
           </span>
-          <span class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-sea-foam">
-            {{ site_copy.about_hero_badge|default:"Established in 2001 • 25+ Years of Institutional Practice" }}
+          <span id="snippet-about_hero_headline_2" class="scroll-mt-28 block w-fit text-transparent bg-clip-text bg-gradient-to-r from-sea-foam via-sea-electric to-sea-cyan drop-shadow-[0_4px_30px_rgba(0,242,254,0.2)]">
+            {{ site_copy.about_hero_headline_2|default:"Built on Discipline." }}
           </span>
+          <span id="snippet-about_hero_headline_3" class="scroll-mt-28 block w-fit text-transparent bg-clip-text bg-gradient-to-r from-sea-foam via-sea-electric to-sea-cyan drop-shadow-[0_4px_30px_rgba(0,242,254,0.2)]">
+            {{ site_copy.about_hero_headline_3|default:"Proven in Delivery." }}
+          </span>
+        </h1>
+      </div>
+
+      <!-- 2. Institutional Record Card (Mobile: Bottom/4th | Desktop: Top-Right 5 cols) -->
+      <div class="order-4 lg:order-2 lg:col-span-5 lg:self-end pt-2 lg:pt-0">
+        <div class="ocean-card rounded-3xl border border-sea-cyan/30 p-5 sm:p-6 shadow-2xl shadow-sea-cyan/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-sea-foam/15">
+            <span class="text-[10.5px] font-mono font-bold uppercase tracking-[0.2em] text-sea-cyan">Institutional Record</span>
+            <span class="inline-flex items-center space-x-1.5 text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>PMI® Aligned</span>
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="p-3.5 rounded-2xl bg-sea-midnight/75 border border-sea-foam/10">
+              <div class="text-2xl sm:text-3xl font-black font-mono text-white">83.9%</div>
+              <div class="text-[11px] text-slate-400 mt-1 leading-snug">First-Attempt Pass Rate</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sea-midnight/75 border border-sea-foam/10">
+              <div class="text-2xl sm:text-3xl font-black font-mono text-sea-cyan">1,100+</div>
+              <div class="text-[11px] text-slate-400 mt-1 leading-snug">Certified Practitioners</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sea-midnight/75 border border-sea-foam/10">
+              <div class="text-2xl sm:text-3xl font-black font-mono text-sea-electric">600+</div>
+              <div class="text-[11px] text-slate-400 mt-1 leading-snug">Corporate Programs</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sea-midnight/75 border border-sea-foam/10">
+              <div class="text-2xl sm:text-3xl font-black font-mono text-emerald-400">25+ Yrs</div>
+              <div class="text-[11px] text-slate-400 mt-1 leading-snug">Advisory &amp; Governance</div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Main Heading -->
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-[-0.03em] leading-[1.08] mb-6 font-sans">
-        <span id="snippet-about_hero_headline_1" class="scroll-mt-28 inline-block">
-          {{ site_copy.about_hero_headline_1|default:"Established in 2001," }}
+      <!-- 3. Full-Width Architectural Institutional Creed Strip (Mobile: 2nd | Desktop: 3rd / Full Row) -->
+      <div id="snippet-about_creed_quote" class="order-2 lg:order-3 lg:col-span-12 scroll-mt-28 relative w-full lg:mt-2 rounded-r-2xl bg-gradient-to-r from-sea-deep/75 via-sea-midnight/60 to-sea-midnight/25 border border-sea-foam/15 border-l-2 border-l-sea-electric px-5 sm:px-6 py-4 backdrop-blur-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 lg:gap-6">
+        <div class="absolute -left-[4px] top-4 w-1.5 h-1.5 rounded-full bg-sea-electric shadow-sm shadow-sea-electric"></div>
+        <p class="text-base sm:text-xl lg:text-[1.35rem] xl:text-2xl font-semibold tracking-tight text-slate-100 italic font-sans leading-snug">
+          &ldquo;{{ site_copy.about_creed_quote|default:"Here we think, live, and perform project management." }}&rdquo;
+        </p>
+        <span class="text-[9.5px] sm:text-[10.5px] font-mono uppercase tracking-[0.22em] text-sea-cyan/95 font-bold shrink-0 lg:pl-6 lg:border-l lg:border-sea-foam/20">
+          Project Focus Institutional Creed
         </span>
-        <br/>
-        <span id="snippet-about_hero_headline_2" class="scroll-mt-28 inline-block text-transparent bg-clip-text bg-gradient-to-r from-sea-foam via-sea-electric to-sea-cyan drop-shadow-[0_4px_30px_rgba(0,242,254,0.2)]">
-          {{ site_copy.about_hero_headline_2|default:"Built on Discipline. Proven in Delivery." }}
-        </span>
-      </h1>
-
-      <!-- Institutional Creed -->
-      <div class="relative mb-8 pl-5 sm:pl-6 border-l-2 border-sea-electric py-1">
-        <div id="snippet-about_creed_quote" class="scroll-mt-28">
-          <p class="text-lg sm:text-2xl font-semibold tracking-tight text-slate-100 italic font-sans leading-snug">
-            &ldquo;{{ site_copy.about_creed_quote|default:"Here we think, live, and perform project management." }}&rdquo;
-          </p>
-        </div>
       </div>
 
-      <div id="snippet-about_hero_narrative" class="scroll-mt-28">
-        <p class="text-base sm:text-lg lg:text-xl text-slate-300/95 leading-relaxed max-w-3xl">
+      <!-- 4. Full-Width Institutional Narrative (Mobile: 3rd | Desktop: 4th / Full Row) -->
+      <div id="snippet-about_hero_narrative" class="order-3 lg:order-4 lg:col-span-12 scroll-mt-28 w-full">
+        <p class="w-full text-sm sm:text-base lg:text-lg xl:text-[1.15rem] text-slate-300/95 leading-[1.75]">
           {{ site_copy.about_hero_narrative|default:"Founded in 2001, Project Focus is an executive project management training, certification, and advisory institute dedicated to bridging management theory with disciplined capital delivery. For more than two decades, we have partnered with enterprise PMOs, public institutions, and engineering teams to strengthen project governance and execution outcomes." }}
         </p>
       </div>
@@ -54,10 +93,11 @@
     </div>
   </div>
 </section>
+</section>
 
 <!-- Institutional Heritage & Founding Leadership Section -->
 <section id="founder-profile" class="scroll-mt-16 pt-10 pb-20 lg:pt-12 lg:pb-28 border-b border-sea-foam/10 relative">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
       
       <!-- Founding Leadership Portrait Column (5 cols) -->
@@ -70,7 +110,7 @@
                  alt="{{ site_copy.about_profile_name|default:'Mike Awuah' }} - {{ site_copy.about_profile_role|default:'Founder & Principal Consultant' }}" 
                  loading="eager"
                  class="w-full h-full object-cover object-top filter brightness-[1.03] contrast-[1.04] transform group-hover:scale-[1.02] transition-transform duration-500"
-                 onerror="this.onerror=null; this.style.display='none'; document.getElementById('founder-avatar-fallback').style.display='flex';" />
+                 onerror="this.onerror=null; this.classList.add('hidden'); const fb=document.getElementById('founder-avatar-fallback'); if(fb){fb.classList.remove('hidden'); fb.classList.add('flex');}" />
             
             <!-- Fallback Crest if asset fails to load -->
             <div id="founder-avatar-fallback" class="hidden w-full h-full bg-gradient-to-br from-sea-deep via-sea-midnight to-sea-abyss flex-col items-center justify-center text-center p-6">
@@ -138,7 +178,7 @@
 
         <div id="snippet-about_profile_p2" class="scroll-mt-28">
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-            {{ site_copy.about_profile_p2|default:"Under the founding leadership of Mike Awuah, the institute was built on a clear premise: conventional classroom theory falls short when teams confront live delivery pressure. Project Focus pioneered practical capacity building anchored in structured risk governance, baseline schedule control, and sound contract administration." }}
+            {{ site_copy.about_profile_p2|default:"Conventional classroom theory often falls short when teams confront live delivery pressure. Project Focus was built on a clear institutional premise: project management must be practiced as a structured discipline of risk governance, baseline schedule control, and sound contract administration." }}
           </p>
         </div>
 
@@ -184,9 +224,9 @@
 
 <!-- Institutional Mandate: Vision, Mission & Today -->
 <section id="institutional-mandate" class="scroll-mt-16 py-16 lg:py-24 relative">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-[92rem] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
     
-    <div class="max-w-3xl mb-14">
+    <div class="max-w-5xl mb-14">
       <span class="text-sea-cyan text-xs font-bold tracking-wider uppercase font-mono">Institutional Charter &amp; Trajectory</span>
       <div id="snippet-about_mandate_subtitle" class="scroll-mt-28">
         <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
